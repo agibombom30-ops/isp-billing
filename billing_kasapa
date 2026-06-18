@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: LoginPage(),
+    );
+  }
+}
+
+class LoginPage extends StatelessWidget {
+  final user = TextEditingController();
+  final pass = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Padding(
+        padding: EdgeInsets.all(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text("LOGIN ISP"),
+            TextField(controller: user),
+            TextField(controller: pass, obscureText: true),
+            ElevatedButton(
+              onPressed: () {
+                if (user.text == "admin" && pass.text == "admin") {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => Dashboard()),
+                  );
+                }
+              },
+              child: Text("LOGIN"),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class Dashboard extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Dashboard ISP")),
+      body: ListView(
+        children: [
+          ListTile(title: Text("Pelanggan")),
+          ListTile(title: Text("Billing")),
+        ],
+      ),
+    );
+  }
+}
